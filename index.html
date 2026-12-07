@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qalam calculator - logic compiled to WebAssembly</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Qalam calculator</h1>
+  <p class="sub">Every line of logic below runs as WebAssembly compiled from <code>calc.ql</code>. The page only moves clicks and key presses in, and strings out.</p>
+  <section class="calc">
+    <div id="tape" class="tape"></div>
+    <div id="out" class="out">0</div>
+    <div class="pad">
+      <button data-code="7">7</button><button data-code="8">8</button><button data-code="9">9</button><button data-code="14" class="op">/</button>
+      <button data-code="4">4</button><button data-code="5">5</button><button data-code="6">6</button><button data-code="13" class="op">*</button>
+      <button data-code="1">1</button><button data-code="2">2</button><button data-code="3">3</button><button data-code="12" class="op">-</button>
+      <button data-code="0">0</button><button data-code="10">.</button><button data-code="15" class="eq">=</button><button data-code="11" class="op">+</button>
+      <button data-code="16" class="clear">C</button>
+    </div>
+  </section>
+  <pre id="log" class="log" aria-hidden="true"></pre>
+  <p class="sub">Type on the keyboard too: digits, + - * / = and C.</p>
+</main>
+<script src="qalam-web.js"></script>
+<script>qalamLoad('calc.wasm').catch(e => { document.getElementById('out').textContent = 'load failed: ' + e.message; });</script>
+</body>
+</html>
